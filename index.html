@@ -1,0 +1,118 @@
+<html>
+	<head>
+		<title> Distance Converter App  </title>
+		<style>
+			*{ font-size:40px; text-align:center;}
+			body {background-color:azure;}
+		</style>
+
+	</head>
+
+	<body>
+
+		<h1>Distance Converter App </h1>
+		<form onsubmit="convert(event)">
+		<input type="number"  id="id_distance"
+		placeholder="Enter Distance" />
+		<br/><br/>
+		<label> Source </label>
+		<select id="id_src">
+			<option value="km"> Kilometer </option>
+			<option value="me"> Meter </option>
+			<option value="mi"> Miles </option>
+		</select>
+
+		<label> Target </label>
+		<select id="id_target">
+			<option value="km"> Kilometer </option>
+			<option value="me"> Meter </option>
+			<option value="mi"> Miles </option>
+
+		</select>
+		<br/><br/>
+		<input type="submit"  value="Convert" />
+	</form>
+	<h2 id="id_msg"></h2>
+
+	<script>
+
+			function convert(event)
+		{
+			event.preventDefault();
+			let distance = document.getElementById("id_distance");
+			let src = document.getElementById("id_src");
+			let target = document.getElementById("id_target");
+			let msg = document.getElementById("id_msg");
+
+			if (distance.value === "")
+			{
+				alert("Please enter distance");
+				msg.textContent = "";
+				distance.focus();
+				return;
+			}
+
+			
+		let t = parseInt(distance.value);
+		if(t<=0)
+		{
+			alert("Please enter distance which is >=0");
+			msg.textContent = "";
+			distance.focus();
+			return;
+		}
+
+		if (src.value === "km")
+		{
+			let res = 0;
+			if (target.value === "km") { 
+				res = t;
+			}
+			else if(target.value === "me") {
+				res = t * 1000;
+			}
+			else if (target.value === "mi") {
+				res = t * 0.621371;
+			}
+			msg.textContent = res;
+		}
+
+		else if (src.value === "me")
+		{
+			let res = 0;
+			if (target.value === "km") { 
+				res = t / 1000;
+			}
+			else if(target.value === "me") {
+				res = t ;
+			}
+			else if (target.value === "mi") {
+				res = t / 1609.344;
+			}
+			msg.textContent = res;
+		}
+
+
+		else if (src.value === "mi")
+		{
+			let res = 0;
+			if (target.value === "km") { 
+				res = t / 0.621371;
+			}
+			else if(target.value === "me") {
+				res = t * 1609.344;
+			}
+			else if (target.value === "mi") {
+				res = t ;
+			}
+			msg.textContent = res;
+		}
+
+	}
+	</script>
+	</body>
+
+
+
+
+</html>
